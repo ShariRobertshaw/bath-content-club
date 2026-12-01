@@ -1,0 +1,172 @@
+@font-face {
+  font-family: "Garet";
+  src: url("../assets/fonts/Garet-Heavy.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --orange: #f6834d;
+  --brown: #482f01;
+  --ink: #0c0800;
+  --cream: #f6e9e3;
+  --cream-soft: #fdf8f5;
+  --blue: #a2ceff;
+  --display: "Garet", "Arial Black", sans-serif;
+  --sans: "Avenir", "Avenir Next", "Century Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.direction {
+  margin: 0;
+  padding: 10px 24px;
+  background: var(--brown);
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 6vw;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.talk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--orange);
+  color: var(--brown);
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.talk-large { font-size: 18px; padding: 0 28px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: end;
+  padding: 8vh 6vw 10vh;
+}
+
+.who {
+  grid-column: 1;
+  margin: 0 0 16px;
+  color: var(--blue);
+  font-size: 18px;
+}
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  margin: 0;
+}
+
+h1 {
+  grid-column: 1;
+  max-width: 9ch;
+  font-size: clamp(52px, 7vw, 92px);
+}
+
+.lede {
+  grid-column: 1;
+  max-width: 36ch;
+  margin: 28px 0 32px;
+}
+
+.hero .talk { grid-column: 1; justify-self: start; }
+
+.phone {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  margin: 0;
+  justify-self: end;
+  width: min(280px, 100%);
+  transform: rotate(3deg);
+}
+
+.phone img {
+  width: 100%;
+  border: 10px solid var(--cream);
+  border-radius: 28px;
+}
+
+.phone figcaption {
+  margin-top: 12px;
+  color: var(--blue);
+  font-size: 14px;
+}
+
+.offer, .talk-band { padding: 10vh 6vw; }
+
+.offer { background: var(--brown); }
+
+h2 { font-size: clamp(40px, 5vw, 64px); max-width: 12ch; }
+
+ol {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  max-width: 68ch;
+}
+
+li {
+  padding: 22px 0;
+  border-top: 1px solid var(--orange);
+}
+
+li strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+.aside { color: var(--blue); margin: 28px 0 0; }
+
+.talk-band { background: var(--cream); color: var(--brown); }
+
+.talk-band p { max-width: 42ch; }
+
+.hold { font-size: 15px; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .phone { grid-column: 1; grid-row: auto; transform: none; }
+  h1 { max-width: none; }
+}
